@@ -10,7 +10,7 @@ Plain HTML, CSS and JavaScript. No build step, no key, no account. Your browser 
 - To link straight to someone's year, add `#` and the username to the address: `index.html#hikaru`.
 - **Move around:** arrow keys, click or swipe. Hold, or press space, to pause.
 - **Hide names:** press **H** or the eye button. It blurs your opponents, which is kind if you share your screen.
-- **Add music:** put a file called `music.mp3` next to `index.html`. **M** mutes it.
+- **Change the music:** replace `music.mp3` with any track. **M** mutes it. The included track was made with ElevenLabs.
 
 ## Change it
 
