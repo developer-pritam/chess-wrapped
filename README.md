@@ -1,0 +1,32 @@
+# Chess Wrapped
+
+Type a Chess.com username and watch the year as animated cards: games, hours at the board, win streak, worst hour, openings, rivals, and three of your games replayed on a board, including the loss you would rather forget.
+
+Plain HTML, CSS and JavaScript. No build step, no key, no account. Your browser asks Chess.com for the player's public games and counts them itself.
+
+## Use it
+
+- Open `index.html`, type a username, press Enter.
+- To link straight to someone's year, add `#` and the username to the address: `index.html#hikaru`.
+- **Move around:** arrow keys, click or swipe. Hold, or press space, to pause.
+- **Hide names:** press **H** or the eye button. It blurs your opponents, which is kind if you share your screen.
+- **Add music:** put a file called `music.mp3` next to `index.html`. **M** mutes it.
+
+## Change it
+
+| File | What it does |
+|---|---|
+| `chess.js` | Asks Chess.com for the games, counts them, unpacks the moves |
+| `board.js` | Draws the board and pieces, and replays a game |
+| `cards.js` | Turns the counts into cards. The titles, like Speed Addict, are here |
+| `index.html` | The look, the animation and the controls |
+
+## Good to know
+
+- It covers the current calendar year. In January it shows the year that just ended.
+- Days and hours are in your computer's time zone.
+- Hours at the board run from the first move to the last. Daily games are not counted in them.
+- The worst loss is the one with the biggest rating gap, and it includes casual (unrated) games. The card says so.
+- Chess.com only. Lichess has its own recap.
+
+Not affiliated with Chess.com.
