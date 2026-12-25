@@ -24,6 +24,14 @@ function persona(S) {
   return ['Quiet Assassin', 'Few games, no fuss, plenty of damage.'];
 }
 
+// The numbers on the shareable picture. No opponents' names.
+function summary(S) {
+  const [title, line] = persona(S), hrs = Math.floor(S.hoursPlayed), top = S.peaks[0];
+  return { site: 'Chess Wrapped', who: (S.title ? S.title + ' ' : '') + S.user, when: String(S.year), title: 'The ' + title, line, link: 'developerpritam.in/chess-wrapped',
+    stats: [[fmt(S.total), S.total === 1 ? 'game' : 'games'], [pct(S.W, S.total) + '%', 'won'], hrs ? [fmt(hrs), hrs === 1 ? 'hour of chess' : 'hours of chess'] : [fmt(S.days), S.days === 1 ? 'day played' : 'days played'], [fmt(S.winRun.n), S.winRun.n === 1 ? 'win in a row' : 'wins in a row'], ...(top ? [[fmt(top.top), `top ${top.speed} rating`]] : []), ...(S.accuracy ? [[S.accuracy.mean.toFixed(1) + '%', 'accuracy']] : [])],
+    chart: { label: 'Games by hour', list: S.hours.map((h, i) => ({ n: h.n, label: i % 6 ? '' : hour(i) })) } };
+}
+
 function buildCards(S) {
   const out = [], add = (...a) => out.push(card(...a)), month = d => d.toLocaleDateString(undefined, { month: 'long' });
   const topMonth = S.months.reduce((a, b) => b.n > a.n ? b : a), hrs = Math.floor(S.hoursPlayed), nonstop = S.hoursPlayed / 24;
@@ -52,6 +60,6 @@ function buildCards(S) {
     ft: gap > 0 ? `That’s <b>${fmt(gap)} points</b> below you.${S.worstTimes > 1 ? ` It happened <b>${S.worstTimes} times</b>.` : ''}${S.worst.rated ? '' : ' It was a casual game, but still.'}` : '' }); }
   const [title, line] = persona(S);
   add('tomato', 'end', `Your ${S.year} chess title`, { cls: 's-end', tick: `Good game ♚ ${S.year} ♚`, hd: `<h2>The ${title}</h2><p class="rv">${line}</p>`,
-    viz: `<div class="tiles">${tile(fmt(S.total), 'games', 1, 'pop')}${tile(fmt(S.W), 'wins', 1, 'pop')}${hrs ? tile(fmt(hrs), hrs === 1 ? 'hour' : 'hours', 0, 'pop') : tile(fmt(S.days), S.days === 1 ? 'day' : 'days', 0, 'pop')}${S.peaks[0] ? tile(S.peaks[0].top, `top ${S.peaks[0].speed} rating`, 0, 'pop') : tile(S.winRun.n, 'best streak', 0, 'pop')}</div>`, end: '<button class="cta again" id="again">Watch again</button>' });
+    viz: `<div class="tiles">${tile(fmt(S.total), 'games', 1, 'pop')}${tile(fmt(S.W), 'wins', 1, 'pop')}${hrs ? tile(fmt(hrs), hrs === 1 ? 'hour' : 'hours', 0, 'pop') : tile(fmt(S.days), S.days === 1 ? 'day' : 'days', 0, 'pop')}${S.peaks[0] ? tile(S.peaks[0].top, `top ${S.peaks[0].speed} rating`, 0, 'pop') : tile(S.winRun.n, 'best streak', 0, 'pop')}</div>` });
   return out.join('');
 }

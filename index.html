@@ -24,14 +24,14 @@
   --rose:#ff9fd2;
   --display:"Anton","Impact","Arial Narrow",sans-serif;
   --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --u:min(1vw,.5dvh);
+  --u:min(1cqw,.5cqh);
   --ease:cubic-bezier(.2,.85,.2,1);
 }
-@media (min-aspect-ratio:11/10){:root{--u:min(.46vw,.95dvh);--cs:.82}}
+@container (min-aspect-ratio:11/10){#stage>*{--u:min(.46cqw,.95cqh);--cs:.82}}
 *{box-sizing:border-box;margin:0}
 html,body{height:100%}
 body{background:var(--ink);color:var(--paper);font-family:var(--body);overflow:hidden;-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none}
-.deck{position:fixed;inset:0;overflow:hidden}
+.deck{position:absolute;inset:0;overflow:hidden}
 
 /* ---------- card ---------- */
 .s{position:absolute;inset:0;visibility:hidden;background:var(--bg);color:var(--fg);overflow:hidden;
@@ -39,7 +39,7 @@ body{background:var(--ink);color:var(--paper);font-family:var(--body);overflow:h
   padding:calc(var(--u)*16) calc(var(--u)*8) calc(var(--u)*12)}
 .s.on{visibility:visible;z-index:2}
 .s>.hd,.s>.viz,.s>.ft{position:relative;z-index:2;display:flex;flex-direction:column;gap:calc(var(--u)*3)}
-@media (min-aspect-ratio:11/10){
+@container (min-aspect-ratio:11/10){
   .s{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;align-content:center;
     column-gap:calc(var(--u)*14);row-gap:calc(var(--u)*5);padding:calc(var(--u)*14) calc(var(--u)*16)}
   .s>.hd{grid-column:1;grid-row:1;align-self:end}
@@ -82,13 +82,13 @@ p b{font-weight:800;background:linear-gradient(var(--ac),var(--ac)) 0 92%/100% .
 .stk i{position:absolute;inset:0;background:var(--ac);animation:spin 22s linear infinite}
 .stk span{position:relative;font:400 calc(var(--u)*4.6)/.95 var(--display);text-transform:uppercase;text-align:center;color:var(--bg);transform:rotate(-12deg)}
 @keyframes spin{to{transform:rotate(360deg)}}
-@media (min-aspect-ratio:11/10){.stk{width:calc(var(--u)*30);right:auto;top:auto;left:calc(var(--u)*40);bottom:calc(var(--u)*-5)}.stk span{font-size:calc(var(--u)*5.4)}}
+@container (min-aspect-ratio:11/10){.stk{width:calc(var(--u)*30);right:auto;top:auto;left:calc(var(--u)*40);bottom:calc(var(--u)*-5)}.stk span{font-size:calc(var(--u)*5.4)}}
 
 /* floating bits */
 .float{position:absolute;bottom:-12%;font-size:calc(var(--u)*var(--sz,8));animation:floatup var(--t,9s) linear infinite;animation-delay:var(--dl,0s);opacity:0;color:var(--ac)}
-@keyframes floatup{0%{transform:translate(0,0) rotate(-10deg) scale(.6);opacity:0}12%{opacity:.9}100%{transform:translate(var(--dx,6vw),-125dvh) rotate(18deg) scale(1.15);opacity:0}}
+@keyframes floatup{0%{transform:translate(0,0) rotate(-10deg) scale(.6);opacity:0}12%{opacity:.9}100%{transform:translate(var(--dx,6cqw),-125cqh) rotate(18deg) scale(1.15);opacity:0}}
 .fly{position:absolute;left:-15%;font-size:calc(var(--u)*var(--sz,7));animation:fly var(--t,7s) cubic-bezier(.4,0,.6,1) infinite;animation-delay:var(--dl,0s);opacity:0;color:var(--fg)}
-@keyframes fly{0%{transform:translate(0,0) rotate(8deg);opacity:0}10%{opacity:.28}50%{transform:translate(65vw,-9dvh) rotate(-6deg)}90%{opacity:.28}100%{transform:translate(130vw,3dvh) rotate(10deg);opacity:0}}
+@keyframes fly{0%{transform:translate(0,0) rotate(8deg);opacity:0}10%{opacity:.28}50%{transform:translate(65cqw,-9cqh) rotate(-6deg)}90%{opacity:.28}100%{transform:translate(130cqw,3cqh) rotate(10deg);opacity:0}}
 .ring{position:absolute;border-radius:50%;border:calc(var(--u)*.6) solid var(--ac);width:calc(var(--u)*var(--sz,40));aspect-ratio:1;animation:pulse 4.5s ease-out infinite;animation-delay:var(--dl,0s);opacity:0}
 @keyframes pulse{0%{transform:scale(.3);opacity:.7}100%{transform:scale(1.5);opacity:0}}
 
@@ -107,7 +107,7 @@ p b{font-weight:800;background:linear-gradient(var(--ac),var(--ac)) 0 92%/100% .
 @keyframes growy{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 
 /* ---------- transition shutters ---------- */
-.fx{position:fixed;inset:0;z-index:20;pointer-events:none;overflow:hidden}
+.fx{position:absolute;inset:0;z-index:20;pointer-events:none;overflow:hidden}
 .fx i{position:absolute;inset:0;transform:translateX(-130%)}
 .fx.go i{animation:sweep .95s cubic-bezier(.7,0,.25,1) both}
 .fx.go.back i{animation-name:sweepb}
@@ -181,7 +181,7 @@ p b{font-weight:800;background:linear-gradient(var(--ac),var(--ac)) 0 92%/100% .
 .s-cover .yr{font:400 calc(var(--u)*47)/.8 var(--display);color:var(--ac);margin-left:calc(var(--u)*-1);display:flex}
 .s-cover .yr span{display:inline-block}
 .s.on.s-cover .yr span{animation:drop .9s cubic-bezier(.2,1.4,.3,1) both;animation-delay:calc(.3s + var(--i)*110ms)}
-@keyframes drop{from{opacity:0;transform:translateY(-60dvh) rotate(-20deg)}to{opacity:1;transform:none}}
+@keyframes drop{from{opacity:0;transform:translateY(-60cqh) rotate(-20deg)}to{opacity:1;transform:none}}
 .cta{align-self:flex-start;border:0;cursor:pointer;background:var(--fg);color:var(--bg);font:400 calc(var(--u)*7)/1 var(--display);text-transform:uppercase;letter-spacing:.03em;
   padding:calc(var(--u)*3.6) calc(var(--u)*6) calc(var(--u)*3.2);border-radius:99px;display:flex;align-items:center;gap:calc(var(--u)*2.4);position:relative;z-index:12;transition:transform .2s}
 .cta:hover{transform:scale(1.05) rotate(-2deg)}
@@ -190,21 +190,21 @@ p b{font-weight:800;background:linear-gradient(var(--ac),var(--ac)) 0 92%/100% .
 .s.on .cta{animation:pop .7s cubic-bezier(.2,1.5,.4,1) both 1.2s,nudge 1.8s ease-in-out 2.2s infinite}
 @keyframes nudge{50%{transform:scale(1.06)}}
 .s-end h2{font-size:calc(var(--u)*19);line-height:.92}
-@media (min-aspect-ratio:11/10){.s-cover h1{font-size:calc(var(--u)*30)}.s-cover .yr{font-size:calc(var(--u)*62)}}
-#confetti{position:fixed;inset:0;z-index:15;pointer-events:none;width:100%;height:100%}
+@container (min-aspect-ratio:11/10){.s-cover h1{font-size:calc(var(--u)*24)}.s-cover .yr{font-size:calc(var(--u)*50)}}
+#confetti{position:absolute;inset:0;z-index:15;pointer-events:none;width:100%;height:100%}
 
 /* ---------- chrome ---------- */
-.bars{position:fixed;z-index:30;top:calc(10px + env(safe-area-inset-top,0px));left:14px;right:14px;display:flex;gap:4px}
-.bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.34);overflow:hidden;mix-blend-mode:difference}
-.bars b{display:block;height:100%;width:0;background:#fff}
-.ctl{position:fixed;z-index:31;top:calc(22px + env(safe-area-inset-top,0px));right:12px;display:flex;gap:6px;mix-blend-mode:difference}
-.ctl button{width:40px;height:40px;border-radius:50%;border:0;background:transparent;color:#fff;cursor:pointer;display:grid;place-items:center}
-.ctl button:hover{background:rgba(255,255,255,.18)}
+.bars{position:absolute;z-index:30;top:calc(10px + env(safe-area-inset-top,0px));left:14px;right:14px;display:flex;gap:4px}
+.bars i{flex:1;height:3px;border-radius:2px;background:color-mix(in srgb,var(--cfg,#fff) 30%,transparent);overflow:hidden;}
+.bars b{display:block;height:100%;width:0;background:var(--cfg,#fff)}
+.ctl{position:absolute;z-index:31;top:calc(22px + env(safe-area-inset-top,0px));right:12px;display:flex;gap:6px;}
+.ctl button{width:40px;height:40px;border-radius:50%;border:0;background:transparent;color:var(--cfg,#fff);cursor:pointer;display:grid;place-items:center}
+.ctl button:hover{background:color-mix(in srgb,currentColor 18%,transparent)}
 .ctl svg{width:20px;height:20px;fill:currentColor}
-.who-tag{position:fixed;z-index:30;top:calc(31px + env(safe-area-inset-top,0px));left:16px;font:600 13px/1 var(--body);letter-spacing:.04em;color:#fff;mix-blend-mode:difference}
-.zone{position:fixed;z-index:10;top:0;bottom:0;left:0;right:0;touch-action:pan-y;cursor:pointer}
-.arrow{position:fixed;z-index:31;top:50%;width:52px;height:52px;margin-top:-26px;border-radius:50%;border:0;background:transparent;color:#fff;mix-blend-mode:difference;cursor:pointer;display:none;place-items:center}
-.arrow:hover{background:rgba(255,255,255,.18)}
+.who-tag{position:absolute;z-index:30;top:calc(31px + env(safe-area-inset-top,0px));left:16px;font:600 13px/1 var(--body);letter-spacing:.04em;color:var(--cfg,#fff);}
+.zone{position:absolute;z-index:10;top:0;bottom:0;left:0;right:0;touch-action:pan-y;cursor:pointer}
+.arrow{position:absolute;z-index:31;top:50%;width:52px;height:52px;margin-top:-26px;border-radius:50%;border:0;background:transparent;color:var(--cfg,#fff);;cursor:pointer;display:none;place-items:center}
+.arrow:hover{background:color-mix(in srgb,currentColor 18%,transparent)}
 .arrow svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .arrow.l{left:14px}.arrow.r{right:14px}
 @media (hover:hover) and (min-width:800px){.arrow{display:grid}}
@@ -217,7 +217,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 
 /* ---------- start screen + hide names ---------- */
 .rosy{--ac:var(--rose)}
-#pick{position:fixed;inset:0;z-index:40;background:var(--tomato);color:var(--ink);display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*5);padding:calc(var(--u)*8);overflow:auto}
+#pick{position:absolute;inset:0;z-index:40;background:var(--tomato);color:var(--ink);display:flex;flex-direction:column;justify-content:safe center;gap:calc(var(--u)*5);padding:calc(var(--u)*8);overflow:auto}
 #pick h1{font-size:calc(var(--u)*21);line-height:.9}#pick .row2{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
 #pick .cta{animation:none;background:var(--ink);color:var(--paper);border-radius:999px;padding:18px 28px}#pick .cta:focus-within{outline:3px solid #fff;outline-offset:3px}#pick input{position:absolute;opacity:0;width:1px;height:1px}
 #pick .link{background:none;border:0;color:inherit;font:800 17px/1 var(--body);text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:12px}
@@ -230,7 +230,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @keyframes drift{to{transform:translate(calc(var(--u)*36),calc(var(--u)*-36))}}
 .float svg{width:1em;height:1em;fill:currentColor;display:block}
 .me{display:flex;align-items:center;gap:calc(var(--u)*3);font-size:calc(var(--u)*6)}.me img{width:calc(var(--u)*15);height:calc(var(--u)*15);border-radius:calc(var(--u)*3);border:calc(var(--u)*.6) solid var(--fg)}.me i{font-style:normal;background:var(--fg);color:var(--bg);border-radius:.25em;padding:.05em .3em}
-.board{width:min(100%,calc(var(--u)*78),52dvh)}.board canvas{width:100%;aspect-ratio:1;display:block;border:calc(var(--u)*.9) solid var(--fg);border-radius:calc(var(--u)*1.4)}
+.board{width:min(100%,calc(var(--u)*78),52cqh)}.board canvas{width:100%;aspect-ratio:1;display:block;border:calc(var(--u)*.9) solid var(--fg);border-radius:calc(var(--u)*1.4)}
 .board .side{font:800 calc(var(--u)*4.4)/1 var(--body);padding:calc(var(--u)*1.8) 0}
 .tri{display:flex;gap:calc(var(--u)*.8);height:calc(var(--u)*13)}.tri i{min-width:calc(var(--u)*1);border-radius:calc(var(--u)*1.2)}.tri .w{background:var(--ac)}.tri .d{background:var(--fg);opacity:.35}.tri .l{background:var(--fg)}
 .tiles.three{grid-template-columns:repeat(3,1fr)}.three .tile b{font-size:calc(var(--u)*9.5)}
@@ -238,9 +238,37 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .s.on .pips i{animation:pop .5s cubic-bezier(.2,1.5,.4,1) both;animation-delay:calc(.7s + var(--i)*22ms)}
 #pick form{display:flex;flex-wrap:wrap;gap:14px}#pick input{position:static;opacity:1;width:auto;height:auto;flex:1 1 240px;min-width:0;max-width:460px;font:800 24px/1 var(--body);padding:18px 26px;border:0;border-radius:999px;background:var(--paper);color:var(--ink);user-select:text;-webkit-user-select:text}#pick input:focus-visible{outline:4px solid var(--ink);outline-offset:3px}#pick input::placeholder{color:#17120f99}
 #pick .cta{font-size:28px}
+
+/* ---------- the stage: the whole page on a phone, a phone in the middle of a big screen ---------- */
+body{display:grid;place-items:center;height:100dvh;background:color-mix(in srgb,var(--cbg,var(--tomato)) 24%,#0d0b0a);transition:background .7s}
+#stage{position:relative;width:100vw;height:100dvh;container-type:size;background:var(--ink)}
+.deck,.fx,#pick,#confetti{border-radius:inherit}
+@media (min-aspect-ratio:11/10) and (min-height:480px){
+  html:not(.wide) #stage{--h:min(94dvh,960px);height:var(--h);width:calc(var(--h)*.5);border-radius:calc(var(--h)*.045);box-shadow:0 0 0 9px #0b0a09,0 0 0 11px #4a4542,0 40px 110px rgba(0,0,0,.55)}
+  html:not(.wide) .bars{left:26px;right:26px}html:not(.wide) .who-tag{left:26px}html:not(.wide) .ctl{right:20px}
+  html:not(.wide) .arrow{color:#fff}html:not(.wide) .arrow.l{left:-84px}html:not(.wide) .arrow.r{right:-84px}
+  .ctl #bView{display:grid}
+}
+.ctl #bView{display:none}
+@media (min-aspect-ratio:11/10) and (min-height:480px){.ctl #bView{display:grid}}
+/* ---------- summary card ---------- */
+.s-sum{gap:calc(var(--u)*4);padding-top:calc(var(--u)*15);padding-bottom:calc(var(--u)*6)}.s-sum .hd{display:none!important}.s-sum .viz{align-items:center}.s-sum .ft{align-items:center;gap:calc(var(--u)*1.5)}
+#sum{height:calc(var(--u)*138);width:calc(var(--u)*77.6);border-radius:calc(var(--u)*3);display:block}
+.acts{display:flex;gap:calc(var(--u)*2);flex-wrap:wrap;justify-content:center}
+.act{border:calc(var(--u)*.45) solid var(--fg);background:none;color:var(--fg);font:800 calc(var(--u)*4)/1 var(--body);padding:calc(var(--u)*2.9) calc(var(--u)*4);border-radius:99px;cursor:pointer;white-space:nowrap}.act[hidden]{display:none}
+.act.main{background:var(--tomato);border-color:var(--tomato);color:var(--ink)}.act.plain{border-color:transparent;text-decoration:underline;text-underline-offset:.25em;padding-block:calc(var(--u)*1.6)}.act:hover{transform:scale(1.04)}
+@container (min-aspect-ratio:11/10){.s-sum{padding-top:calc(var(--u)*8)}.s-sum .hd{display:flex!important}.s-sum .ft{align-items:flex-start}.acts{justify-content:flex-start}#sum{height:calc(var(--u)*88);width:calc(var(--u)*49.500)}.act{font-size:calc(var(--u)*3.6)}.act.plain{padding-left:0}}
+.who-tag{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.4!important;margin-top:-3px;max-width:calc(100% - 226px)}
+#stage:not(:has(section.s)) .arrow{display:none}
+/* the summary picture has to be reachable for press-and-hold, so the tap layer shrinks to a "back" strip */
+#stage:has(.s-sum.on) .zone{right:auto;width:9%}#sum{-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto;pointer-events:auto}
+.hold{font:600 calc(var(--u)*3.8)/1.3 var(--body);margin:0}
+@media (min-aspect-ratio:11/10) and (min-height:480px){html:not(.wide) .ctl{gap:0}html:not(.wide) .ctl button{width:35px}html:not(.wide) .who-tag{font-size:12px;letter-spacing:0;max-width:calc(100% - 226px)}}
+@container (min-aspect-ratio:11/10) and (max-height:480px){.s-sum .viz{padding-top:calc(var(--u)*8)}#sum{height:calc(var(--u)*78);width:calc(var(--u)*43.9)}}
 </style>
 </head>
 <body>
+<div id="stage">
 <div id="pick">
   <h1>Your chess year, Wrapped</h1>
   <p>Type a Chess.com username. The page reads its public games and plays the year back.</p>
@@ -250,8 +278,10 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 <div class="bars" id="bars" aria-hidden="true"></div>
 <div class="who-tag"></div>
 <div class="ctl">
+  <button id="bView" aria-label="Desktop view"><svg viewBox="0 0 24 24"><path d=""/></svg></button>
   <button id="bPlay" aria-label="Pause"><svg viewBox="0 0 24 24"><path id="iPlay" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
   <button id="bHide" aria-label="Hide names" title="Hide names (H)"><svg viewBox="0 0 24 24"><path d="M12 5C6 5 2.5 10 1.5 12c1 2 4.500 7 10.500 7s9.500-5 10.500-7C21.500 10 18 5 12 5zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"/></svg></button>
+  <button id="bShare" aria-label="Share summary" title="Share (S)"><svg viewBox="0 0 24 24"><path d="M12 2l5 5-1.400 1.400L13 5.800V15h-2V5.800L8.400 8.400 7 7zM5 11h3v2H6v7h12v-7h-2v-2h4v11H4V11z"/></svg></button>
   <button id="bSnd" aria-label="Mute music"><svg viewBox="0 0 24 24"><path id="iSnd" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4 4 0 0 0-2-3.5v7a4 4 0 0 0 2-3.5zm-2-8v2.1a7 7 0 0 1 0 13.8V20a9 9 0 0 0 0-16z"/></svg></button>
 </div>
 <button class="arrow l" id="bPrev" aria-label="Previous card"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -262,9 +292,12 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 <audio id="music" src="music.mp3" loop preload="auto"></audio>
 <main class="deck" id="deck" aria-roledescription="carousel" aria-label="Chess Wrapped"><div class="zone" id="zone"></div></main>
 
-<script src="chess.js"></script>
-<script src="board.js"></script>
-<script src="cards.js"></script>
+</div>
+
+<script src="chess.js?v=2"></script>
+<script src="board.js?v=2"></script>
+<script src="share.js?v=2"></script>
+<script src="cards.js?v=2"></script>
 <script>
 document.documentElement.classList.add("js");
 const $ = id => document.getElementById(id);
@@ -279,10 +312,15 @@ async function start(name) {
 $("ask").addEventListener("submit", e => { e.preventDefault(); start($("name").value); });
 if (location.hash.length > 1) start(decodeURIComponent(location.hash.slice(1)));   // index.html#username opens that year
 
+const flip = () => { setView(!isWide(), true); dispatchEvent(new Event("flip")); };
+$("bView").addEventListener("click", flip);
+addEventListener("keydown", e => { if (e.key.toLowerCase()==="v" && !e.metaKey && !e.ctrlKey && !e.target.matches("input")) flip(); });
+
 function play(stats) {
   $("pick").hidden = true;
   document.querySelector(".who-tag").textContent = stats.user;
-  $("deck").insertAdjacentHTML("beforeend", buildCards(stats));
+  $("deck").insertAdjacentHTML("beforeend", buildCards(stats) + summaryCard());
+  setUpSummary(summary(stats));
 // ---- dress each card: ticker, sticker, scene, word masks, stagger ----
 const star = (n => { let p=[]; for(let i=0;i<n*2;i++){const r=i%2?41:50,a=i*Math.PI/n; p.push((50+r*Math.sin(a)).toFixed(1)+"% "+(50-r*Math.cos(a)).toFixed(1)+"%");} return "polygon("+p.join(",")+")"; })(16);
 const slides = [...document.querySelectorAll(".s")];
@@ -295,7 +333,7 @@ slides.forEach(s => {
   }
   bg.insertAdjacentHTML("afterbegin", `<div class="check"></div>`);
   const fx = s.dataset.fx;
-  if (fx==="pieces") for(let i=0;i<12;i++) bg.insertAdjacentHTML("beforeend",`<span class="float" style="left:${rnd(2,95)}%;--sz:${rnd(8,20).toFixed(1)};--t:${rnd(7,13).toFixed(1)}s;--dl:${rnd(-9,1).toFixed(1)}s;--dx:${rnd(-8,8).toFixed(1)}vw"><svg viewBox="0 0 45 45"><path d="${PIECE["pnbrqk"[i%6]]}"/></svg></span>`);
+  if (fx==="pieces") for(let i=0;i<12;i++) bg.insertAdjacentHTML("beforeend",`<span class="float" style="left:${rnd(2,95)}%;--sz:${rnd(8,20).toFixed(1)};--t:${rnd(7,13).toFixed(1)}s;--dl:${rnd(-9,1).toFixed(1)}s;--dx:${rnd(-8,8).toFixed(1)}cqw"><svg viewBox="0 0 45 45"><path d="${PIECE["pnbrqk"[i%6]]}"/></svg></span>`);
   if (fx==="clock") bg.insertAdjacentHTML("beforeend",`<div class="clock"><i class="h"></i><i class="m"></i></div>`);
   if (s.dataset.stk){
     const [a,b] = s.dataset.stk.split("|");
@@ -346,11 +384,12 @@ function countUp(s){
 function show(i){
   slides.forEach((s,j) => s.classList.toggle("on", j===i));
   cur = i; elapsed = 0;
+  const css = getComputedStyle(slides[i]); ["bg","fg"].forEach(v => document.documentElement.style.setProperty("--c" + v, css.getPropertyValue("--" + v)));
   fills.forEach((b,j) => b.style.width = j<i ? "100%" : "0");
   countUp(slides[i]);
   slides[i].querySelectorAll("canvas[data-game]").forEach(c => { const run = c.run = {}, css = getComputedStyle(slides[i]);
     replay(c, stats[c.dataset.game], { light: "#f1e6d2", dark: css.getPropertyValue("--ac").trim(), white: "#fff", black: "#17120f", mark: "rgba(255,199,44,.75)" }, () => c.run !== run || cur !== i, 5200, still); });
-  if (i===slides.length-1 && started) confetti();
+  if (slides[i].classList.contains("s-end") && started) confetti();
 }
 function go(i){
   i = Math.max(0, Math.min(slides.length-1, i));
@@ -393,6 +432,7 @@ $("start").addEventListener("click", next);
 $("again").addEventListener("click", () => { go(0); });
 $("bNext").addEventListener("click", next);
 $("bPrev").addEventListener("click", prev);
+$("bShare").addEventListener("click", () => { if (!started) begin(); go(slides.length-1); });
 $("bPlay").addEventListener("click", () => { if (!started) { next(); return; } setPlaying(!playing); });
 $("bSnd").addEventListener("click", () => {
   music.muted = !music.muted;
@@ -410,23 +450,29 @@ zone.addEventListener("pointerup", e => {
   clearTimeout(holdT);
   if (held) { setPlaying(true); return; }
   const dx = e.clientX - px;
+  // the tap layer lies over the card, so pass taps on to a button underneath
+  const under = Math.abs(dx) < 12 && document.elementsFromPoint(e.clientX, e.clientY).find(x => x.matches(".s button, .s .code"));
+  if (under) { under.click(); return; }
   if (Math.abs(dx) > 45) { dx < 0 ? next() : prev(); return; }
-  e.clientX < innerWidth*.3 ? prev() : next();
+  const box = $("stage").getBoundingClientRect(); e.clientX - box.left < box.width*.3 ? prev() : next();
 });
 zone.addEventListener("pointercancel", () => { clearTimeout(holdT); if (held) setPlaying(true); });
 addEventListener("keydown", e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if ((e.key==="Enter" || e.key===" ") && e.target.closest && e.target.closest("button")) return;
   if (e.target.matches && e.target.matches("input")) return;
   if (e.key==="ArrowRight" || e.key==="Enter") { e.preventDefault(); next(); }
   else if (e.key==="ArrowLeft") { e.preventDefault(); prev(); }
   else if (e.key===" ") { e.preventDefault(); started ? setPlaying(!playing) : next(); }
   else if (e.key.toLowerCase()==="m") $("bSnd").click();
+  else if (e.key.toLowerCase()==="s") $("bShare").click();
 });
 document.addEventListener("visibilitychange", () => { if (document.hidden && started && playing) setPlaying(false); });
 
 // confetti on the last card
 function confetti(){
   if (still) return;
-  const c = $("confetti"), x = c.getContext("2d"), W = c.width = innerWidth, H = c.height = innerHeight;
+  const c = $("confetti"), x = c.getContext("2d"), W = c.width = $("stage").clientWidth, H = c.height = $("stage").clientHeight;
   const cols = ["#17120f","#f7efe3","#ffc72c","#2b3bff","#ff9fd2","#a6f0c6"];
   const P = Array.from({length:160}, () => ({x:W/2+rnd(-60,60), y:H*.55, vx:rnd(-11,11), vy:rnd(-22,-6), r:rnd(5,12), a:rnd(0,6), va:rnd(-.3,.3), c:cols[Math.floor(rnd(0,cols.length))]}));
   const t0 = performance.now();
@@ -442,6 +488,7 @@ function confetti(){
 const hide = () => document.body.classList.toggle("hide");
 $("bHide").addEventListener("click", hide);
 addEventListener("keydown", e => { if (e.key.toLowerCase() === "h") hide(); });
+addEventListener("flip", () => show(cur));
 show(0);
 }
 </script>
