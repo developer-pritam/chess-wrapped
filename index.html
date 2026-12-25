@@ -119,7 +119,7 @@ p b{font-weight:800;background:linear-gradient(var(--ac),var(--ac)) 0 92%/100% .
 /* ---------- charts ---------- */
 .chart{display:flex;align-items:flex-end;gap:calc(var(--u)*1.1);height:calc(var(--u)*56)}
 .chart .c{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:calc(var(--u)*1.2)}
-.chart .b{width:100%;background:var(--fg);opacity:.34;border-radius:calc(var(--u)*.9) calc(var(--u)*.9) 0 0;transform-origin:bottom}
+.chart .b{flex:none;height:calc((100% - var(--u)*10.2)*var(--h));width:100%;background:var(--fg);opacity:.34;border-radius:calc(var(--u)*.9) calc(var(--u)*.9) 0 0;transform-origin:bottom}
 .chart .c.pk .b{background:var(--ac);opacity:1}
 .s.on .chart .b{animation:growy .9s var(--ease) both;animation-delay:calc(.7s + var(--i)*45ms)}
 .chart .v{font:400 calc(var(--u)*3.2)/1 var(--display);font-variant-numeric:tabular-nums}

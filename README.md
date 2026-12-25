@@ -1,6 +1,6 @@
 # Chess Wrapped
 
-Type a Chess.com username and watch the year as animated cards: games, hours at the board, win streak, worst hour, openings, rivals, and three of your games replayed on a board, including the loss you would rather forget.
+Type a Chess.com username and watch the year as animated cards: games, hours at the board, accuracy, win streak, worst hour, openings, rivals, and three of your games replayed on a board, including the loss you would rather forget.
 
 Plain HTML, CSS and JavaScript. No build step, no key, no account. Your browser asks Chess.com for the player's public games and counts them itself.
 
@@ -27,6 +27,7 @@ Plain HTML, CSS and JavaScript. No build step, no key, no account. Your browser 
 - Days and hours are in your computer's time zone.
 - Hours at the board run from the first move to the last. Daily games are not counted in them.
 - The worst loss is the one with the biggest rating gap, and it includes casual (unrated) games. The card says so.
+- Accuracy is Chess.com's own score, for the games it has scored. Games under 10 moves are left out. Brilliant and blunder counts are not in the public data.
 - Chess.com only. Lichess has its own recap.
 
 Not affiliated with Chess.com.

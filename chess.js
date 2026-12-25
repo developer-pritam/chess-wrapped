@@ -73,6 +73,7 @@ function countYear(raw, player, year) {
     const res = g[mine].result === 'win' ? 'W' : g[other].result === 'win' ? 'L' : 'D';
     return { end, res, color: mine, how: g[res === 'W' ? other : mine].result, opp: g[other].username, my: g[mine].rating, their: g[other].rating, speed: g.time_class, base: parseInt(g.time_control) || 0,
       secs: g.time_class === 'daily' || !start ? 0 : Math.min(3 * 3600, Math.max(0, (end - start) / 1000)), opening: openingName(g.eco || tag('ECOUrl')), rated: g.rated, rules: g.rules,
+      acc: g.accuracies ? g.accuracies[mine] : null,
       tcn: g.tcn || '', plies: (g.tcn || '').length / 2, start: g.initial_setup || 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1', fen: g.fen };
   }).sort((a, b) => a.end - b.end);
   if (!G.length) throw new Error('No finished games found for that year.');
@@ -86,9 +87,13 @@ function countYear(raw, player, year) {
   const worst = pick(L.filter(std).filter(g => g.plies > 10), g => (g.my - g.their) * 1e6 - G.indexOf(g));
   const ways = list => group(list, g => ({ resigned: 'by resignation', checkmated: 'by checkmate', timeout: 'on time', abandoned: 'walked away' }[g.how] || 'another way')).map(x => [x.key, x.n]);
   const speeds = group(G, g => g.speed), peaks = speeds.filter(s => s.key !== 'daily').map(s => { const x = G.filter(g => g.speed === s.key && g.rated && g.rules === 'chess').map(g => g.my); return x.length > 4 ? { speed: s.key, first: x[0], last: x.at(-1), top: Math.max(...x) } : null; }).filter(Boolean);
+  // Chess.com's own accuracy score, 0 to 100. Games under 10 moves each are left out: they score high for nothing.
+  const scored = G.filter(g => g.acc != null && g.plies >= 20 && g.rules === 'chess'), mean = list => list.length ? list.reduce((a, g) => a + g.acc, 0) / list.length : null;
+  const accuracy = scored.length < 5 ? null : { n: scored.length, mean: mean(scored), win: mean(scored.filter(g => g.res === 'W')), loss: mean(scored.filter(g => g.res === 'L')), top: pick(scored, g => g.acc), low: pick(scored, g => -g.acc),
+    bands: [[0, 60, '<60'], [60, 70, '60s'], [70, 80, '70s'], [80, 90, '80s'], [90, 101, '90+']].map(([a, b, label]) => ({ label, n: scored.filter(g => g.acc >= a && g.acc < b).length })) };
   return { user: player.username, avatar: player.avatar || '', title: player.title || '', year, first, last, total: G.length, W: W.length, D: D.length, L: L.length,
     span: Math.round((dayOf(last) - dayOf(new Date(year, 0, 1))) / 864e5) + 1, days: days.length, big: days[0], hoursPlayed: G.reduce((a, g) => a + g.secs, 0) / 3600, moves: Math.round(G.reduce((a, g) => a + g.plies, 0) / 2),
-    months, hours, winRun: streak('W'), lossRun: streak('L'), openings: group(G, g => g.opening).slice(0, 6), rivals: group(G, g => g.opp).slice(0, 6), people: group(G, g => g.opp).length,
+    months, hours, accuracy, winRun: streak('W'), lossRun: streak('L'), openings: group(G, g => g.opening).slice(0, 6), rivals: group(G, g => g.opp).slice(0, 6), people: group(G, g => g.opp).length,
     best: pick(W.filter(std).filter(g => g.plies > 10), g => g.their), mate: pick(W.filter(g => std(g) && g.how === 'checkmated'), g => -g.plies), worst, worstTimes: worst ? L.filter(g => g.opp === worst.opp).length : 0,
     ways: ways(W), peaks, fast: G.filter(g => g.base && g.base <= 300 && g.speed !== 'daily').length / G.length, clock: W.filter(g => g.how === 'timeout').length / (W.length || 1) };
 }
