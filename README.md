@@ -9,7 +9,7 @@ Plain HTML, CSS and JavaScript. No build step, no key, no account. Your browser 
 - Open `index.html`, type a username, press Enter.
 - To link straight to someone's year, add `#` and the username to the address: `index.html#hikaru`.
 - **Move around:** arrow keys, click or swipe. Hold, or press space, to pause.
-- **Share it:** the last card is one summary picture you can share, copy or download. **S** or the share button jumps to it. It never includes other people's names.
+- **Share it:** **S** or the share button turns the card on screen into a picture you can share, copy or download. If the card shows other people's names, **Hide names** there turns them into dots. The last card is one summary picture of everything, and it never includes other people's names.
 - **Phone or desktop view:** on a computer it opens in a phone-shaped view. **V** or the screen button switches to full width, and the page remembers your choice.
 - **Hide names:** press **H** or the eye button. It blurs your opponents, which is kind if you share your screen.
 - **Change the music:** replace `music.mp3` with any track. **M** mutes it. The included track was made with ElevenLabs.
@@ -21,7 +21,7 @@ Plain HTML, CSS and JavaScript. No build step, no key, no account. Your browser 
 | `chess.js` | Asks Chess.com for the games, counts them, unpacks the moves |
 | `board.js` | Draws the board and pieces, and replays a game |
 | `cards.js` | Turns the counts into cards. The titles, like Speed Addict, are here |
-| `share.js` | The summary picture, its buttons and the view switch |
+| `share.js` | The card and summary pictures, the share buttons and the view switch |
 | `index.html` | The look, the animation and the controls |
 
 ## Good to know

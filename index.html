@@ -265,6 +265,10 @@ body{display:grid;place-items:center;height:100dvh;background:color-mix(in srgb,
 .hold{font:600 calc(var(--u)*3.8)/1.3 var(--body);margin:0}
 @media (min-aspect-ratio:11/10) and (min-height:480px){html:not(.wide) .ctl{gap:0}html:not(.wide) .ctl button{width:35px}html:not(.wide) .who-tag{font-size:12px;letter-spacing:0;max-width:calc(100% - 226px)}}
 @container (min-aspect-ratio:11/10) and (max-height:480px){.s-sum .viz{padding-top:calc(var(--u)*8)}#sum{height:calc(var(--u)*78);width:calc(var(--u)*43.9)}}
+/* ---------- share sheet ---------- */
+#sheet{--fg:var(--paper);position:absolute;inset:0;z-index:60;border-radius:inherit;background:rgba(13,11,10,.93);color:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*4);padding:64px 16px 20px}#sheet[hidden],#sheet [hidden]{display:none}
+#shPic{flex:0 1 auto;min-height:0;max-width:100%;max-height:70cqh;object-fit:contain;border-radius:calc(var(--u)*2);-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}#shMsg{text-align:center}
+#shClose{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:none;color:inherit;cursor:pointer;display:grid;place-items:center}#shClose svg{width:24px;height:24px;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}#shClose:hover{background:rgba(255,255,255,.14)}
 </style>
 </head>
 <body>
@@ -281,7 +285,7 @@ body{display:grid;place-items:center;height:100dvh;background:color-mix(in srgb,
   <button id="bView" aria-label="Desktop view"><svg viewBox="0 0 24 24"><path d=""/></svg></button>
   <button id="bPlay" aria-label="Pause"><svg viewBox="0 0 24 24"><path id="iPlay" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
   <button id="bHide" aria-label="Hide names" title="Hide names (H)"><svg viewBox="0 0 24 24"><path d="M12 5C6 5 2.5 10 1.5 12c1 2 4.500 7 10.500 7s9.500-5 10.500-7C21.500 10 18 5 12 5zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"/></svg></button>
-  <button id="bShare" aria-label="Share summary" title="Share (S)"><svg viewBox="0 0 24 24"><path d="M12 2l5 5-1.400 1.400L13 5.800V15h-2V5.800L8.400 8.400 7 7zM5 11h3v2H6v7h12v-7h-2v-2h4v11H4V11z"/></svg></button>
+  <button id="bShare" aria-label="Share this card" title="Share this card (S)"><svg viewBox="0 0 24 24"><path d="M12 2l5 5-1.400 1.400L13 5.800V15h-2V5.800L8.400 8.400 7 7zM5 11h3v2H6v7h12v-7h-2v-2h4v11H4V11z"/></svg></button>
   <button id="bSnd" aria-label="Mute music"><svg viewBox="0 0 24 24"><path id="iSnd" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4 4 0 0 0-2-3.5v7a4 4 0 0 0 2-3.5zm-2-8v2.1a7 7 0 0 1 0 13.8V20a9 9 0 0 0 0-16z"/></svg></button>
 </div>
 <button class="arrow l" id="bPrev" aria-label="Previous card"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -294,10 +298,10 @@ body{display:grid;place-items:center;height:100dvh;background:color-mix(in srgb,
 
 </div>
 
-<script src="chess.js?v=2"></script>
-<script src="board.js?v=2"></script>
-<script src="share.js?v=2"></script>
-<script src="cards.js?v=2"></script>
+<script src="chess.js?v=3"></script>
+<script src="board.js?v=3"></script>
+<script src="share.js?v=3"></script>
+<script src="cards.js?v=3"></script>
 <script>
 document.documentElement.classList.add("js");
 const $ = id => document.getElementById(id);
@@ -432,7 +436,10 @@ $("start").addEventListener("click", next);
 $("again").addEventListener("click", () => { go(0); });
 $("bNext").addEventListener("click", next);
 $("bPrev").addEventListener("click", prev);
-$("bShare").addEventListener("click", () => { if (!started) begin(); go(slides.length-1); });
+$("bShare").addEventListener("click", () => {
+  if (busy) { setTimeout(() => $("bShare").click(), 300); return; }
+  const was = playing; setPlaying(false); openSheet(slides[cur], () => setPlaying(was));
+});
 $("bPlay").addEventListener("click", () => { if (!started) { next(); return; } setPlaying(!playing); });
 $("bSnd").addEventListener("click", () => {
   music.muted = !music.muted;
